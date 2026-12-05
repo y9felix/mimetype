@@ -1,11 +1,11 @@
 #define _GNU_SOURCE
 
 #include <err.h>
-#include <getopt.h>
 #include <gio/gio.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #define VERSION "1.0"
 #define FALLBACK_TYPE "application/octet-stream"
@@ -66,15 +66,9 @@ unref_file:
 int
 main(int argc, char *argv[])
 {
-	static const struct option opts[] = {
-		{ "brief", no_argument, NULL, 'b' },
-		{ "dereference", no_argument, NULL, 'L' },
-		{ "version", no_argument, NULL, 'v' },
-		{ NULL, 0, NULL, 0 }
-	};
 	int ch, flags = 0, ret = 0;
 
-	while ((ch = getopt_long(argc, argv, "bLv", opts, NULL)) >= 0) {
+	while ((ch = getopt(argc, argv, "bLv")) >= 0) {
 		switch (ch) {
 		case 'b':
 			flags |= FLAG_BRIEF;
