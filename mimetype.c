@@ -7,7 +7,7 @@
 #include <string.h>
 #include <unistd.h>
 
-#define VERSION "1.0"
+#define VERSION "1.0.1"
 #define FALLBACK_TYPE "application/octet-stream"
 #define ZEROSIZE_TYPE "application/x-zerosize"
 
